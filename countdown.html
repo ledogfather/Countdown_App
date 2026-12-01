@@ -131,29 +131,31 @@
       max-width: 100%;
       text-align: center;
       position: relative;
-      font-family: "Eurostile", "Bank Gothic", "Orbitron", "Arial Black", Impact, sans-serif;
-      font-size: clamp(1.65rem, 4.4vw, 3.6rem);
+      font-family: "Euro Style", "Bank Gothic", "Orbitron", "Arial Black", Impact, sans-serif;
+      /* ~20x the 0.9rem base label font size, capped so "APPLICATION" still fits across the screen */
+      font-size: clamp(2.5rem, 8vw, 15rem) !important;
       font-weight: 900;
       font-style: italic;
-      line-height: 1.02;
-      letter-spacing: 0.14em;
+      line-height: 0.88 !important;
+      letter-spacing: 0.03em !important;
       text-transform: uppercase;
-      color: var(--blade-red);
-      text-shadow: 0 0 18px var(--blade-red-glow);
-      -webkit-text-stroke: 0.6px rgba(255, 40, 20, 0.45);
+      color: var(--blade-red) !important;
+      text-shadow: 0 0 24px var(--blade-red-glow);
+      -webkit-text-stroke: 1px rgba(255, 40, 20, 0.5);
       opacity: 1;
     }
 
-    /* Subtle horizontal cut lines evoking the Blade Runner wordmark */
+    /* Subtle horizontal cut lines evoking the Blade Runner font style */
     .app-title::after {
       content: attr(data-text);
       position: absolute;
       inset: 0;
+      white-space: pre-line;
       color: var(--bg);
       pointer-events: none;
       clip-path: polygon(
-        0 28%, 100% 28%, 100% 33%, 0 33%,
-        0 64%, 100% 64%, 100% 69%, 0 69%
+        0 24%, 100% 24%, 100% 29%, 0 29%,
+        0 62%, 100% 62%, 100% 67%, 0 67%
       );
     }
 
@@ -433,7 +435,10 @@
   </div>
 
   <main class="stage">
-    <h1 class="label app-title" data-text="Grad School Application">Grad School Application</h1>
+    <h1 class="label app-title" data-text="Grad School&#10;Application">
+      Grad School<br />
+      Application
+    </h1>
     <svg class="hourglass" viewBox="0 0 120 164" aria-label="Animated hourglass on left">
       <defs>
         <clipPath id="glass-inner-clip-left">

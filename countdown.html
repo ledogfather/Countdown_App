@@ -610,16 +610,11 @@
         applyFilterState(nextState);
       }
 
-      function getNextDecFirst(now) {
-        const year = now.getFullYear();
-        const candidate = new Date(year, 11, 1, 0, 0, 0, 0);
-        return now >= candidate ? new Date(year + 1, 11, 1, 0, 0, 0, 0) : candidate;
-      }
+      const APP_DEADLINE = new Date(2026, 11, 1, 0, 0, 0);
 
       function updateCountdown() {
         const now = new Date();
-        const target = getNextDecFirst(now);
-        const diffMs = target - now;
+        const diffMs = APP_DEADLINE - now;
 
         const totalMinutes = Math.max(0, Math.floor(diffMs / (1000 * 60)));
         const days = Math.floor(totalMinutes / (60 * 24));
@@ -631,13 +626,14 @@
         const pad2 = (n) => String(n).padStart(2, "0");
 
         if (el) {
-          el.textContent = diffMs > 0
-            ? `T - ${days}D ${pad2(hours)}H ${pad2(minutes)}M`
-            : "T - 00D 00H 00M";
+          el.textContent = 
+            diffMs > 0
+              ? `T - ${days}D ${pad2(hours)}H ${pad2(minutes)}M`
+              : "T - 00D 00H 00M";
         }
 
         if (subEl) {
-          subEl.textContent = `DEADLINE: DEC 1, ${target.getFullYear()}`;
+          subEl.textContent = `DEADLINE: DEC 1, ${APP_DEADLINE.getFullYear()}`;
         }
 
         syncAutoFilter();
